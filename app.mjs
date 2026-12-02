@@ -1,3 +1,4 @@
+import {downloadName} from './filename.mjs';
 import {getDocument, GlobalWorkerOptions} from './vendor/pdf.mjs';
 import {correctPDF} from './engine.mjs';
 
@@ -30,11 +31,11 @@ function enqueue(files) {
         if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') {
           throw new Error('Selecione um arquivo PDF.');
         }
-        const {bytes,count} = await correctPDF(new Uint8Array(await file.arrayBuffer()),
+        const {bytes,count,document:metadata} = await correctPDF(new Uint8Array(await file.arrayBuffer()),
           globalThis.PDFLib,getDocument,{standardFontDataUrl:fonts});
         const download = document.createElement('a');
         download.href = URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
-        download.download = file.name.replace(/\.pdf$/i,'')+'-corrigido.pdf';
+        download.download = downloadName(file.name,metadata);
         download.className = 'button';
         download.textContent = 'Baixar PDF';
         row.append(download);

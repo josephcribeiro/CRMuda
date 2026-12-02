@@ -26,3 +26,20 @@ try {
 } finally {
   await updated.destroy();
 }
+
+const {identifyDocument,downloadName} = await import('./filename.mjs');
+function textItem(str,x,y,width=50) {
+  return {str,width,transform:[10,0,0,10,x,y]};
+}
+const atestado = identifyDocument([[
+  textItem('Atestado médico',0,100),
+  textItem('Nome do paciente:',0,80,90),
+  textItem('Ana Lúcia da Silva',100,80),
+  textItem('CPF:',210,80),
+]]);
+assert.equal(downloadName('original.pdf',atestado),'Ana Lúcia da Silva - Atestado.pdf');
+assert.equal(downloadName('original.pdf',identifyDocument([[
+  textItem('Laudo médico',0,100),
+  textItem('Paciente: Ana da Silva',0,80),
+  textItem('Paciente: Maria da Silva',0,60),
+]])),'original-corrigido.pdf');

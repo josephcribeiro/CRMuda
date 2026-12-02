@@ -1,6 +1,6 @@
 import {mkdir,cp,copyFile} from 'node:fs/promises';
 await mkdir('dist/vendor',{recursive:true});
-for (const file of ['index.html','style.css','app.mjs','engine.mjs']) {
+for (const file of ['index.html','style.css','app.mjs','engine.mjs','filename.mjs']) {
   await copyFile(file,`dist/${file}`);
 }
 for (const file of ['pdf.mjs','pdf.worker.mjs']) {

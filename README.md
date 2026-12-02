@@ -4,6 +4,8 @@ Aplicativo estático para corrigir `3306093` para `1425432` ao lado de CRM ou CR
 
 O app procura texto selecionável, altera os dígitos no conteúdo da página e relê o resultado para conferir o texto e o posicionamento. Se a troca não puder ser confirmada, o app não oferece uma cópia editada. PDFs digitalizados, criptografados, assinados e certas codificações de fonte podem impedir a troca. O PDF é regravado e a representação binária pode mudar.
 
+O nome do download segue o formato `Nome do paciente - Tipo de documento.pdf` quando ambos são identificados no texto. Em caso de dúvida, o app usa o nome original com o sufixo `-corrigido`.
+
 ## Publicar no GitHub Pages
 
 1. Envie os arquivos deste projeto para a branch `main` de um repositório. Inclua a pasta oculta `.github`.

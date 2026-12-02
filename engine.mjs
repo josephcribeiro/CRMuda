@@ -1,3 +1,4 @@
+import {identifyDocument} from './filename.mjs';
 const oldNumber = '3306093';
 const newNumber = '1425432';
 const labeled = /(?<![\p{L}\p{N}_])CRM(?:RJ)?(?:[\s:.-]+)3306093(?![\p{L}\p{N}_])/giu;
@@ -135,7 +136,7 @@ export async function correctPDF(bytes, lib, getDocument, options = {}) {
   const all = new Map(streams.map(record => [record,record.offsets]));
   if (streams.reduce((total,record) => total + record.offsets.length,0) === count) {
     const result = await build(all);
-    if (matches(result.pages,expected)) return {bytes:result.candidate,count};
+    if (matches(result.pages,expected)) return {bytes:result.candidate,count,document:identifyDocument(original)};
   }
 
   // A page may also contain the same number in an unrelated part of the text.
@@ -150,7 +151,7 @@ export async function correctPDF(bytes, lib, getDocument, options = {}) {
   }
   if (selected.size) {
     const result = await build(selected);
-    if (matches(result.pages,expected)) return {bytes:result.candidate,count};
+    if (matches(result.pages,expected)) return {bytes:result.candidate,count,document:identifyDocument(original)};
   }
   throw new Error('O formato do PDF impediu a verificação da troca.');
 }
