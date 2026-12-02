@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Corrija o número de CRM em PDFs diretamente no navegador.">
+<title>CRMuda</title>
+<link rel="stylesheet" href="style.css">
+<script src="vendor/pdf-lib.min.js" defer></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="./">CRM<span>uda</span></a><span class="privacy">Processamento local</span></header>
+<main>
+<h1>Corrigir CRM em PDFs</h1>
+<p class="intro">Troque o número ao lado de CRM ou CRMRJ em um ou mais PDFs. Os arquivos são processados no seu navegador.</p>
+<div class="rule"><del>3306093</del><span aria-hidden="true">→</span><ins>1425432</ins></div>
+<section class="upload" id="drop" aria-label="Adicionar arquivos PDF">
+  <p>Arraste seus PDFs até aqui</p>
+  <label class="button" for="files">Selecionar PDFs</label>
+  <input id="files" type="file" accept=".pdf,application/pdf" multiple>
+</section>
+<section class="results" aria-label="Resultados">
+  <p id="status" role="status"></p>
+  <ul id="results"></ul>
+</section>
+</main>
+</div>
+</body>
+</html>
