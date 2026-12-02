@@ -36,6 +36,7 @@ function enqueue(files) {
         const download = document.createElement('a');
         download.href = URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
         download.download = downloadName(file.name,metadata);
+        filename.textContent = download.download;
         download.className = 'button';
         download.textContent = 'Baixar PDF';
         row.append(download);
